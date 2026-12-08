@@ -36,6 +36,11 @@ public class ReviewService {
                 .orElseThrow(() -> new NotFoundException("Review not found"));
     }
 
+    // Get all reviews belonging to a specific chef
+    public List<Review> getReviewsByChef(Long chefId) {
+        return reviewRepo.findByChefId(chefId);
+    }
+
     public Review addReview(
             Long chefId, Long consumerId, Review review) {
 
