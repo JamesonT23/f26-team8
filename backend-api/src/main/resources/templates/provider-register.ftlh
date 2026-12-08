@@ -52,12 +52,17 @@
                 </p>
 
                 <#if errors?? && errors?has_content>
-                    <div class="alert alert-danger">
-                        Please correct the highlighted information and try again.
-                    </div>
-                </#if>
+                <div class="alert alert-danger">
+                Incorrect Password. Please try again
 
-                <form action="/provider/register" method="post">
+                <#if passwordError??>
+                    <p>${passwordError}</p>
+                </#if>
+    </div>
+
+</#if>
+
+                <form action="/provider/register" method="post" id="providerRegisterForm">
 
                     <div class="provider-form-group">
                         <label for="name">Full Name</label>
@@ -76,6 +81,29 @@
                                name="email"
                                value="${(chef.email)!''}"
                                placeholder="Enter your email"
+                               required>
+                    </div>
+
+                    <div class="provider-form-group">
+                        <label for="password">Password</label>
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Create a password"
+                               minlength="8"
+                               autocomplete="new-password"
+                               required>
+                        <small>Must be at least 8 characters.</small>
+                    </div>
+
+                    <div class="provider-form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password"
+                               id="confirmPassword"
+                               name="confirmPassword"
+                               placeholder="Re-enter your password"
+                               minlength="8"
+                               autocomplete="new-password"
                                required>
                     </div>
 
@@ -114,6 +142,18 @@
     </footer>
 
 </div>
+
+<script>
+    document.getElementById("providerRegisterForm").addEventListener("submit", function(event) {
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+
+        if (password !== confirmPassword) {
+            event.preventDefault();
+            alert("Passwords do not match. Please try again.");
+        }
+    });
+</script>
 
 </body>
 </html>
