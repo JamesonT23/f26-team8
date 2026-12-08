@@ -3,6 +3,7 @@ package com.example.mealprepmatch.service;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.example.mealprepmatch.entity.Chef;
@@ -12,9 +13,11 @@ import com.example.mealprepmatch.repository.ChefRepo;
 public class ChefProfile {
 
     private final ChefRepo chefRepo;
+    private final PasswordEncoder passwordEncoder;
 
-    public ChefProfile(ChefRepo chefRepo) {
+    public ChefProfile(ChefRepo chefRepo, PasswordEncoder passwordEncoder) {
         this.chefRepo = chefRepo;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public List<Chef> getAllChefs() {
@@ -32,6 +35,7 @@ public class ChefProfile {
     }
 
     public Chef createChef(Chef chef) {
+        chef.setPassword(passwordEncoder.encode(chef.getPassword()));
         return chefRepo.save(chef);
     }
 
