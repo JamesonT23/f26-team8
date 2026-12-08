@@ -33,6 +33,18 @@ public class MealController {
         return addMealsService.getAllMeals();
     }
 
+    // View one meal by ID
+    @GetMapping("/{mealId}")
+    public Meal getMealById(@PathVariable Long mealId) {
+        return addMealsService.getMealById(mealId);
+    }
+
+    // View all meals belonging to a chef
+    @GetMapping("/chef/{chefId}")
+    public List<Meal> getMealsByChef(@PathVariable Long chefId) {
+        return addMealsService.getMealsByChef(chefId);
+    }
+
     // Chef adds a meal
     @PostMapping("/chef/{chefId}")
     @ResponseStatus(HttpStatus.CREATED)

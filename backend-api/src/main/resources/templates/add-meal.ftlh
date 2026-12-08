@@ -1,95 +1,154 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Add a Meal</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add a Meal - MealPrep Match</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
           rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
 </head>
-<body class="container mt-4">
 
-    <h1>Add a New Meal</h1>
+<body>
 
-    <form id="addMealForm">
+<div class="provider-dashboard-container">
 
-        <div class="mb-3">
-            <label class="form-label">Meal Name</label>
-            <input type="text" id="name" class="form-control" required>
+    <!-- Navigation -->
+    <nav>
+        <div class="navbar">
+            <a href="/" class="navbar-brand">
+                <img src="/images/MealPrepMatch.png"
+                     width="120"
+                     height="92"
+                     alt="MealPrep Match">
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/provider/${chef.id}/dashboard">Dashboard</a></li>
+                <li><a href="/provider/${chef.id}/meals">My Meals</a></li>
+                <li><a href="/provider/${chef.id}/meals/new">Add a Meal</a></li>
+                <li><a href="/login.html" class="btn btn-outline">Logout</a></li>
+            </ul>
         </div>
+    </nav>
 
-        <div class="mb-3">
-            <label class="form-label">Description</label>
-            <textarea id="description" class="form-control" required></textarea>
-        </div>
+    <main>
 
-        <div class="mb-3">
-            <label class="form-label">Calories</label>
-            <input type="number" id="calories" class="form-control"
-                   min="0" required>
-        </div>
+        <!-- Page Header -->
+        <section class="provider-welcome provider-add-meal-welcome">
+            <h1>Add a New Meal</h1>
+            <p>Enter the details of the meal you want to add to your catalog.</p>
+        </section>
 
-        <div class="mb-3">
-            <label class="form-label">Carbohydrates</label>
-            <input type="number" id="carbohydrates" class="form-control"
-                   min="0" required>
-        </div>
+        <!-- Add Meal Form -->
+        <section class="provider-add-meal-section">
 
-        <div class="mb-3">
-            <label class="form-label">Protein</label>
-            <input type="number" id="protein" class="form-control"
-                   min="0" required>
-        </div>
+            <div class="provider-add-meal-card">
 
-        <div class="mb-3">
-            <label class="form-label">Fat</label>
-            <input type="number" id="fat" class="form-control"
-                   min="0" required>
-        </div>
+                <h2>Meal Information</h2>
 
-        <button type="submit" class="btn btn-primary">Add Meal</button>
+                <form action="/provider/${chef.id}/meals" method="post">
 
-        <a href="/provider/${chef.id}/meals"
-           class="btn btn-secondary">Cancel</a>
-    </form>
+                    <div class="provider-form-group">
+                        <label for="name">Meal Name</label>
+                        <input type="text"
+                               id="name"
+                               name="name"
+                               placeholder="Enter meal name"
+                               required>
+                    </div>
 
-    <p id="message" class="mt-3"></p>
+                    <div class="provider-form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description"
+                                  name="description"
+                                  rows="4"
+                                  placeholder="Describe your meal and its ingredients."></textarea>
+                    </div>
 
-    <script>
-        document.getElementById("addMealForm").addEventListener("submit",
-            async function(event) {
-                event.preventDefault();
+                    <h3 class="provider-nutrition-heading">
+                        Nutritional Information
+                    </h3>
 
-                const meal = {
-                    name: document.getElementById("name").value,
-                    description: document.getElementById("description").value,
-                    calories: Number(document.getElementById("calories").value),
-                    carbohydrates: Number(document.getElementById("carbohydrates").value),
-                    protein: Number(document.getElementById("protein").value),
-                    fat: Number(document.getElementById("fat").value),
-                    dietTags: [],
-                    blacklistTags: []
-                };
+                    <p class="provider-nutrition-description">
+                        Enter the nutritional information for one serving.
+                    </p>
 
-                try {
-                    const response = await fetch("/api/meals/chef/${chef.id}", {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-                        body: JSON.stringify(meal)
-                    });
+                    <div class="provider-nutrition-grid">
 
-                    if (response.ok) {
-                        window.location.href = "/provider/${chef.id}/meals";
-                    } else {
-                        document.getElementById("message").textContent =
-                            "Unable to add meal. Please check your information.";
-                    }
-                } catch (error) {
-                    document.getElementById("message").textContent =
-                        "An error occurred while adding the meal.";
-                }
-            });
-    </script>
+                        <div class="provider-form-group">
+                            <label for="calories">Calories</label>
+                            <input type="number"
+                                   id="calories"
+                                   name="calories"
+                                   min="0"
+                                   step="any"
+                                   placeholder="e.g. 450"
+                                   required>
+                        </div>
+
+                        <div class="provider-form-group">
+                            <label for="carbohydrates">Carbohydrates (g)</label>
+                            <input type="number"
+                                   id="carbohydrates"
+                                   name="carbohydrates"
+                                   min="0"
+                                   placeholder="e.g. 35"
+                                   required>
+                        </div>
+
+                        <div class="provider-form-group">
+                            <label for="protein">Protein (g)</label>
+                            <input type="number"
+                                   id="protein"
+                                   name="protein"
+                                   min="0"
+                                   placeholder="e.g. 30"
+                                   required>
+                        </div>
+
+                        <div class="provider-form-group">
+                            <label for="fat">Fat (g)</label>
+                            <input type="number"
+                                   id="fat"
+                                   name="fat"
+                                   min="0"
+                                   placeholder="e.g. 15"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <div class="provider-add-meal-actions">
+
+                        <button type="submit" class="provider-register-button">
+                            Add Meal to Catalog
+                        </button>
+
+                        <a href="/provider/${chef.id}/meals"
+                           class="provider-cancel-button">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 MealPrep Match. All rights reserved.</p>
+    </footer>
+
+</div>
 
 </body>
 </html>

@@ -13,11 +13,11 @@ body {
    ========================= */
 
 .nav {
-  background: white;
-  box-shadow: var(--box-shadow);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+    background: white;
+    box-shadow: var(--box-shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .navbar {
@@ -173,13 +173,10 @@ body {
     border-radius: 50%;
     background-color: rgb(68, 68, 240);
     color: white;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     margin: 0 auto 20px;
-
     font-weight: bold;
     font-size: 20px;
 }
@@ -203,4 +200,932 @@ footer {
     text-align: center;
     padding: 20px;
     background-color: white;
+}
+
+
+/* =========================
+   Existing Provider Meal Styles
+   ========================= */
+
+.dashboard-section-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.meal-dashboard-card {
+    height: 100%;
+}
+
+.meal-dashboard-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.meal-dashboard-placeholder {
+    width: 100%;
+    height: 220px;
+    background: #94ACAC;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.meal-dashboard-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.meal-nutrition {
+    margin: 1rem 0;
+    line-height: 1.8;
+}
+
+.dashboard-action-card {
+    text-decoration: none;
+    color: inherit;
+    text-align: center;
+    height: 100%;
+}
+
+.dashboard-action-card:hover {
+    color: inherit;
+}
+
+.dashboard-action-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #070707;
+    margin-bottom: 1rem;
+}
+
+.dashboard-action-card h3 {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.review-dashboard-card {
+    margin-bottom: 1rem;
+}
+
+.review-dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 1rem;
+}
+
+.review-customer-name {
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.dashboard-empty {
+    text-align: center;
+    padding: 2rem;
+}
+
+
+/* =========================
+   Provider Dashboard Layout
+   ========================= */
+
+.provider-dashboard-container {
+    width: min(1200px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+.provider-dashboard-container nav {
+    border-bottom: 1px solid #eeeeee;
+}
+
+.provider-dashboard-container .navbar {
+    min-height: 110px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.provider-dashboard-container .navbar-brand img {
+    object-fit: contain;
+}
+
+.provider-dashboard-section {
+    padding: 45px 0;
+}
+
+.provider-light-section {
+    background-color: #f7f8f8;
+    padding: 45px 25px;
+    border-radius: 10px;
+}
+
+.provider-welcome {
+    text-align: center;
+    padding: 30px 10px 35px;
+}
+
+.provider-welcome h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    color: #070707;
+    margin: 0;
+}
+
+
+/* =========================
+   Provider Statistics
+   ========================= */
+
+.provider-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.provider-stat-card {
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.provider-stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #070707;
+    margin-bottom: 8px;
+}
+
+.provider-stat-label {
+    font-size: 1rem;
+    color: #546A7B;
+    font-weight: 600;
+}
+
+
+/* =========================
+   Provider Section Headings
+   ========================= */
+
+.provider-section-title {
+    font-size: 1.8rem;
+    font-weight: 750;
+    color: #070707;
+    margin-bottom: 20px;
+}
+
+.provider-dashboard-section>p {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+
+/* =========================
+   Provider Buttons
+   ========================= */
+
+.provider-dashboard-container .btn {
+    display: inline-block;
+    text-decoration: none;
+    border-radius: 7px;
+    padding: 11px 20px;
+    font-weight: 600;
+    margin: 5px 8px 5px 0;
+}
+
+.provider-dashboard-container .btn-primary {
+    background-color: #070707;
+    border: 1px solid #070707;
+    color: white;
+}
+
+.provider-dashboard-container .btn-primary:hover {
+    background-color: #333;
+    border-color: #333;
+    color: white;
+}
+
+.provider-dashboard-container .btn-outline {
+    background-color: white;
+    border: 1px solid #070707;
+    color: #070707;
+}
+
+.provider-dashboard-container .btn-outline:hover {
+    background-color: #070707;
+    color: white;
+}
+
+
+/* =========================
+   Provider Meal Catalog
+   ========================= */
+
+.provider-meal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.provider-meal-card {
+    background-color: white;
+    border: 1px solid #e3e3e3;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.provider-meal-image,
+.provider-meal-placeholder {
+    width: 100%;
+    height: 220px;
+    display: block;
+}
+
+.provider-meal-image {
+    object-fit: cover;
+}
+
+.provider-meal-placeholder {
+    background-color: #94ACAC;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 15px;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.provider-meal-content {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.provider-meal-content h3 {
+    font-size: 1.3rem;
+    font-weight: 750;
+    margin-bottom: 12px;
+    color: #070707;
+}
+
+.provider-meal-content p {
+    color: #555;
+    line-height: 1.6;
+}
+
+.provider-meal-nutrition {
+    margin: 12px 0 20px;
+    line-height: 1.9;
+    color: #333;
+}
+
+.provider-meal-content .btn {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+
+/* =========================
+   Provider Quick Actions
+   ========================= */
+
+.provider-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.provider-action-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 190px;
+    padding: 25px 20px;
+    background-color: white;
+    border: 1px solid #dedede;
+    border-radius: 10px;
+    color: #070707;
+    text-decoration: none;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.provider-action-button:hover {
+    color: #070707;
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.1);
+}
+
+.provider-action-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #070707;
+    color: white;
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+}
+
+.provider-action-title {
+    font-size: 1.2rem;
+    font-weight: 750;
+    margin-bottom: 8px;
+}
+
+.provider-action-description {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.5;
+}
+
+
+/* =========================
+   Provider Reviews
+   ========================= */
+
+.provider-review-card {
+    background-color: white;
+    border: 1px solid #e3e3e3;
+    border-radius: 9px;
+    padding: 22px;
+    margin-bottom: 15px;
+}
+
+.provider-review-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.provider-review-rating {
+    color: #d69b00;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.provider-review-card p {
+    color: #555;
+    margin-bottom: 0;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   Provider Empty States
+   ========================= */
+
+.provider-empty-state {
+    text-align: center;
+    padding: 35px 20px;
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+}
+
+.provider-empty-state h3 {
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+
+/* =========================
+   Responsive Layout
+   ========================= */
+
+@media (max-width: 900px) {
+    .provider-meal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .provider-actions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .provider-dashboard-container {
+        width: calc(100% - 30px);
+    }
+
+    .provider-dashboard-container .navbar {
+        justify-content: center;
+    }
+
+    .provider-dashboard-container .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .provider-dashboard-section {
+        padding: 30px 0;
+    }
+
+    .provider-light-section {
+        padding: 30px 15px;
+    }
+
+    .provider-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .provider-meal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .provider-actions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .provider-meal-image,
+    .provider-meal-placeholder {
+        height: 200px;
+    }
+
+    .provider-section-title {
+        font-size: 1.5rem;
+    }
+}
+
+
+/* =========================
+   Provider Registration
+   ========================= */
+
+.provider-register-welcome {
+    padding-bottom: 15px;
+}
+
+.provider-register-welcome p {
+    color: #666;
+    font-size: 1.05rem;
+    margin: 15px auto 0;
+    max-width: 650px;
+}
+
+.provider-register-section {
+    padding: 20px 0 55px;
+}
+
+.provider-register-card {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 35px;
+    background-color: white;
+    border: 1px solid #e3e3e3;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.provider-register-card h2 {
+    font-size: 1.7rem;
+    font-weight: 750;
+    margin-bottom: 10px;
+    color: #070707;
+}
+
+.provider-register-description {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.provider-form-group {
+    margin-bottom: 20px;
+}
+
+.provider-form-group label {
+    display: block;
+    font-weight: 650;
+    margin-bottom: 8px;
+    color: #222;
+}
+
+.provider-form-group input,
+.provider-form-group textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    background-color: white;
+}
+
+.provider-form-group input:focus,
+.provider-form-group textarea:focus {
+    outline: none;
+    border-color: #546A7B;
+    box-shadow: 0 0 0 3px rgba(84, 106, 123, 0.12);
+}
+
+.provider-form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.provider-register-button {
+    width: 100%;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 7px;
+    background-color: #070707;
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.provider-register-button:hover {
+    background-color: #333;
+}
+
+@media (max-width: 768px) {
+    .provider-register-card {
+        padding: 25px 20px;
+    }
+
+    .provider-register-welcome h1 {
+        font-size: 2rem;
+    }
+}
+
+
+/* =========================
+   Provider My Meals Page
+   ========================= */
+
+.provider-welcome>p {
+    color: #666;
+    font-size: 1.1rem;
+    margin: 12px 0 20px;
+}
+
+.provider-welcome>.btn {
+    margin-top: 5px;
+}
+
+.provider-meal-content .btn {
+    margin-top: auto;
+}
+
+
+/* =========================
+   Provider Add Meal Page
+   ========================= */
+
+.provider-add-meal-welcome {
+    padding-bottom: 15px;
+}
+
+.provider-add-meal-welcome p {
+    color: #666;
+    font-size: 1.05rem;
+    margin: 15px auto 0;
+    max-width: 650px;
+}
+
+.provider-add-meal-section {
+    padding: 20px 0 55px;
+}
+
+.provider-add-meal-card {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 35px;
+    background-color: white;
+    border: 1px solid #e3e3e3;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.provider-add-meal-card h2 {
+    font-size: 1.7rem;
+    font-weight: 750;
+    margin-bottom: 25px;
+    color: #070707;
+}
+
+.provider-nutrition-heading {
+    font-size: 1.35rem;
+    font-weight: 750;
+    margin-top: 30px;
+    margin-bottom: 8px;
+}
+
+.provider-nutrition-description {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.provider-nutrition-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+}
+
+.provider-add-meal-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.provider-add-meal-actions .provider-register-button {
+    width: auto;
+    flex: 1;
+}
+
+.provider-cancel-button {
+    display: inline-block;
+    padding: 13px 22px;
+    border: 1px solid #070707;
+    border-radius: 7px;
+    color: #070707;
+    text-decoration: none;
+    font-weight: 650;
+    text-align: center;
+}
+
+.provider-cancel-button:hover {
+    background-color: #070707;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .provider-add-meal-card {
+        padding: 25px 20px;
+    }
+
+    .provider-nutrition-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .provider-add-meal-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .provider-add-meal-actions .provider-register-button {
+        width: 100%;
+    }
+}
+
+
+/* =========================
+   Provider Meal Details
+   ========================= */
+
+.provider-details-welcome {
+    padding-bottom: 20px;
+}
+
+.provider-details-welcome p {
+    color: #666;
+    font-size: 1.05rem;
+    margin-top: 12px;
+}
+
+.provider-details-section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 0 55px;
+}
+
+.provider-details-card {
+    background-color: white;
+    border: 1px solid #e3e3e3;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.provider-details-image,
+.provider-details-placeholder {
+    width: 100%;
+    height: 350px;
+    display: block;
+}
+
+.provider-details-image {
+    object-fit: cover;
+}
+
+.provider-details-placeholder {
+    background-color: #94ACAC;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    font-weight: 700;
+}
+
+.provider-details-content {
+    padding: 35px;
+}
+
+.provider-details-block {
+    margin-bottom: 30px;
+}
+
+.provider-details-block h2 {
+    font-size: 1.5rem;
+    font-weight: 750;
+    margin-bottom: 18px;
+    color: #070707;
+}
+
+.provider-details-block>p {
+    color: #555;
+    line-height: 1.8;
+}
+
+.provider-nutrition-details-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.provider-nutrition-detail {
+    background-color: #f7f8f8;
+    border: 1px solid #e5e5e5;
+    border-radius: 9px;
+    padding: 20px 10px;
+    text-align: center;
+}
+
+.provider-nutrition-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 750;
+    color: #070707;
+    margin-bottom: 5px;
+}
+
+.provider-nutrition-label {
+    display: block;
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 600;
+}
+
+.provider-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.provider-tag,
+.provider-allergen-tag {
+    display: inline-block;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+.provider-tag {
+    background-color: #e8f1ed;
+    color: #315c47;
+}
+
+.provider-allergen-tag {
+    background-color: #f8eeee;
+    color: #9a4141;
+}
+
+.provider-details-actions {
+    padding-top: 10px;
+    border-top: 1px solid #eeeeee;
+}
+
+@media (max-width: 768px) {
+    .provider-details-content {
+        padding: 25px 20px;
+    }
+
+    .provider-details-image,
+    .provider-details-placeholder {
+        height: 230px;
+    }
+
+    .provider-nutrition-details-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .provider-details-block h2 {
+        font-size: 1.3rem;
+    }
+}
+
+
+/* =========================
+   Provider About Me Page
+   ========================= */
+
+.provider-about-section {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 25px 20px 60px;
+}
+
+.provider-about-card {
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.provider-about-header {
+    background-color: #94ACAC;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.provider-about-avatar {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: white;
+    color: #315c47;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 750;
+}
+
+.provider-about-header h2 {
+    font-size: 1.8rem;
+    font-weight: 750;
+    margin-bottom: 5px;
+}
+
+.provider-about-header p {
+    margin: 0;
+}
+
+.provider-about-content {
+    padding: 35px;
+}
+
+.provider-about-information {
+    margin-bottom: 30px;
+}
+
+.provider-about-information h3 {
+    font-size: 1.3rem;
+    font-weight: 750;
+    margin-bottom: 15px;
+}
+
+.provider-about-information p {
+    color: #555;
+    line-height: 1.8;
+}
+
+.provider-about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+@media (max-width: 768px) {
+    .provider-about-content {
+        padding: 25px 20px;
+    }
+
+    .provider-about-actions {
+        flex-direction: column;
+    }
 }
