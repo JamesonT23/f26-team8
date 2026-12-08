@@ -29,6 +29,9 @@ public class Review {
     @ManyToOne
     private Chef chef;
 
+    @ManyToOne
+    private Meal meal;
+
     public Review() {
     }
 
@@ -66,5 +69,13 @@ public class Review {
 
     public void setChef(Chef chef) {
         this.chef = chef;
+    }
+
+    public Meal getMeal() {
+        return meal;
+    }
+
+    public void setMeal(Meal meal) {
+        this.meal = meal;
     }
 }

@@ -2,6 +2,7 @@ package com.example.mealprepmatch.entity;
 
 import java.util.EnumSet;
 import java.util.Set;
+
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;

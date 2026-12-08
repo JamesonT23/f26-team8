@@ -83,7 +83,7 @@
             <p class="text-center login-text">
               <#if registering>
                 Already have an account?
-                <a href="/login.html" style="color: black; font-weight: 500;">Login here!</a>
+                <a href="/login.ftlh" style="color: black; font-weight: 500;">Login here!</a>
               <#else>
                 <a href="/ui/consumers/profile" style="color: black; font-weight: 500;">Cancel</a>
               </#if>
@@ -92,7 +92,13 @@
         </div>
       </div>
     </section>
+
+    <footer>
+      <p>&copy; 2026 MealPrep Match. All rights reserved.</p>
+    </footer>
+
   </div>
+
 </body>
 
 </html>

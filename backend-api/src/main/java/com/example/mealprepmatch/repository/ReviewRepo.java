@@ -11,4 +11,6 @@ public interface ReviewRepo extends JpaRepository<Review, Long> {
     List<Review> findByChefId(Long chefId);
 
     List<Review> findByConsumerId(Long consumerId);
+
+    List<Review> findByMealId(Long mealId);
 }

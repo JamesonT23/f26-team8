@@ -15,7 +15,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.mealprepmatch.entity.BlacklistTags;   
 import com.example.mealprepmatch.entity.Consumer;
-import com.example.mealprepmatch.entity.DietTags;       
+import com.example.mealprepmatch.entity.DietTags;
 import com.example.mealprepmatch.service.ConsumerService;
 
 import jakarta.servlet.http.HttpSession;
@@ -88,7 +88,7 @@ public class ConsumerUiController {
     public String profile(HttpSession session, Model model) {
         Long id = currentConsumerId(session);
         if (id == null) {
-            return "redirect:/ui/consumers/register";
+            return "redirect:/login";
         }
         model.addAttribute("consumer", consumerService.getConsumerById(id));
         return "consumer/ConsumerDashboard";
@@ -98,7 +98,7 @@ public class ConsumerUiController {
     public String editForm(HttpSession session, Model model) {
         Long id = currentConsumerId(session);
         if (id == null) {
-            return "redirect:/ui/consumers/register";
+            return "redirect:/login";
         }
         Consumer consumer = consumerService.getConsumerById(id);
 
@@ -124,11 +124,11 @@ public class ConsumerUiController {
                                 RedirectAttributes flash) {
         Long id = currentConsumerId(session);
         if (id == null) {
-            return "redirect:/ui/consumers/register";
+            return "redirect:/login";
         }
         if (result.hasErrors()) {
             addFormOptions(model, "Edit Profile", "/ui/consumers/profile", false);
-            return "consumer/ConsumerDashboard";
+            return "consumer/ConsumerRegister";
         }
 
         Consumer changes = new Consumer();
@@ -154,12 +154,6 @@ public class ConsumerUiController {
         }
         session.invalidate();
         return "redirect:/ui/consumers/register";
-    }
-
-    @PostMapping("/logout")
-    public String logout(HttpSession session) {
-        session.invalidate();
-        return "redirect:/login.html";
     }
 
     private Long currentConsumerId(HttpSession session) {

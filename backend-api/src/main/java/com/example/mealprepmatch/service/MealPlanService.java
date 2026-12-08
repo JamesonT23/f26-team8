@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.example.mealprepmatch.entity.Chef;
 import com.example.mealprepmatch.entity.Consumer;
 import com.example.mealprepmatch.entity.Meal;
 import com.example.mealprepmatch.entity.MealPlan;
@@ -37,6 +38,10 @@ public class MealPlanService {
         if (meals.size() != mealIds.stream().distinct().count()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "One or more meals not found");
         }
+        Chef chef = meals.get(0).getChef();
+        if (chef == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Meal has no chef assigned");
+        }
 
         MealPlan plan = new MealPlan();
         plan.setWeeks(incoming.getWeeks());
@@ -44,10 +49,10 @@ public class MealPlanService {
         plan.setCalories(incoming.getCalories());
         plan.setConsumer(consumer);
         plan.setMealsThisWeek(new ArrayList<>(meals));
+        plan.setChef(chef);
         return mealPlanRepo.save(plan);
     }
 
-    // gotta add consumerId parameter + ownership check, blacklist rule, calorie recalculation
     public MealPlan addMeal(Long planId, Long mealId) {
         MealPlan plan = mealPlanRepo.findById(planId)
                 .orElseThrow(() -> new NotFoundException("Meal plan not found"));
