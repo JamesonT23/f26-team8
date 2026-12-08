@@ -122,6 +122,34 @@
 
                     </div>
 
+                    <fieldset class="provider-tag-fieldset">
+                        <legend>Diet Tags</legend>
+                        <p>Select all diets this meal fits.</p>
+
+                        <div class="provider-tag-grid">
+                            <#list dietTagOptions as tag>
+                                <label class="provider-tag-option">
+                                    <input type="checkbox" name="dietTags" value="${tag.name()}">
+                                    ${tag.displayName}
+                                </label>
+                            </#list>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="provider-tag-fieldset">
+                        <legend>Contains (Allergens and Restricted Ingredients)</legend>
+                        <p>Select everything this meal contains.</p>
+
+                        <div class="provider-tag-grid">
+                            <#list blacklistTagOptions as tag>
+                                <label class="provider-tag-option">
+                                    <input type="checkbox" name="blacklistTags" value="${tag.name()}">
+                                    ${tag.displayName}
+                                </label>
+                            </#list>
+                        </div>
+                    </fieldset>
+
                     <div class="provider-add-meal-actions">
 
                         <button type="submit" class="provider-register-button">

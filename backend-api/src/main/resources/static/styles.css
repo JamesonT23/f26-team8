@@ -162,6 +162,32 @@ body {
     margin-top: 20px;
 }
 
+/* =========================
+   Checkboxes and Tags
+   ========================= */
+
+.provider-tag-fieldset {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.provider-tag-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.5rem;
+}
+
+.provider-tag-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.provider-tag-option input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
 
 /* =========================
    How It Works
@@ -202,6 +228,18 @@ footer {
     background-color: white;
 }
 
+/* =========================
+   Buttons
+   ========================= */
+.register-button.btn-primary {
+    background-color: #070707;
+    border-color: #070707;
+}
+
+.register-button.btn-primary:hover {
+    background-color: #333;
+    border-color: #333;
+}
 
 /* =========================
    Existing Provider Meal Styles

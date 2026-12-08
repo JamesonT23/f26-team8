@@ -27,7 +27,7 @@
 
             <ul class="nav-links">
                 <li><a href="/">Home</a></li>
-                <li><a href="/login.html" class="btn btn-outline">Login</a></li>
+                <li><a href="/login" class="btn btn-outline">Login</a></li>
             </ul>
         </div>
     </nav>

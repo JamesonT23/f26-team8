@@ -9,6 +9,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -16,12 +17,16 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import jakarta.validation.Valid;
 
+import com.example.mealprepmatch.entity.BlacklistTags;
 import com.example.mealprepmatch.entity.Chef;
+import com.example.mealprepmatch.entity.DietTags;
 import com.example.mealprepmatch.entity.Meal;
 import com.example.mealprepmatch.entity.Review;
 import com.example.mealprepmatch.service.AddMealsService;
 import com.example.mealprepmatch.service.ChefProfile;
 import com.example.mealprepmatch.service.ReviewService;
+
+import jakarta.validation.Valid;
 
 @Controller
 public class ProviderPageController {
@@ -143,7 +148,8 @@ public class ProviderPageController {
             Model model) {
 
         model.addAttribute("chef", chefProfile.getChefById(chefId));
-
+        model.addAttribute("dietTagOptions", DietTags.values());
+        model.addAttribute("blacklistTagOptions", BlacklistTags.values());
         return "add-meal";
     }
 

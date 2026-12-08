@@ -53,7 +53,7 @@
       <p>
         View all meals from the catalog, and add meals to your weekly order.
       </p>
-      <a href="/pantry.html" class="btn btn-primary">
+      <a href="/consumer/browse-meals" class="btn btn-primary">
         View Pantry
       </a>
     </section>
@@ -107,8 +107,11 @@
         </div>
       </div>
     </section>
-
+  <footer>
+    <p>&copy; 2026 MealPrep Match. All rights reserved.</p>
+  </footer>
   </div>
+
 </body>
 
 </html>
