@@ -257,18 +257,6 @@ backend-api/
 - **templates:** Contains FreeMarker HTML templates.
 - **static:** Contains CSS stylesheets and image resources.
 
-## Technologies Used
-
-- Java
-- Spring Boot
-- Spring MVC
-- Spring Data JPA
-- Hibernate
-- PostgreSQL
-- FreeMarker
-- Maven
-- HTML and CSS
-
 ## Project Goal
 
 MealPrep Match aims to simplify meal planning by connecting consumers with meal providers through a centralized platform. By supporting dietary preferences, ingredient restrictions, nutritional information, meal plans, and customer reviews, the application helps consumers make informed food choices while giving providers tools to share and manage their meal offerings.
